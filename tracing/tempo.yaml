@@ -1,0 +1,23 @@
+fullnameOverride: tempo
+
+tempo:
+  reportingEnabled: false
+  retention: 24h
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+# Keep the traces when the pod restarts
+persistence:
+  enabled: true
+  size: 2Gi

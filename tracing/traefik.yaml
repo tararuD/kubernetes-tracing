@@ -1,0 +1,15 @@
+service:
+  type: NodePort
+
+ports:
+  web:
+    nodePort: 30080
+
+tracing:
+  serviceName: traefik
+  sampleRate: 1.0
+  otlp:
+    enabled: true
+    http:
+      enabled: true
+      endpoint: http://opentelemetry-collector.observability.svc.cluster.local:4318/v1/traces

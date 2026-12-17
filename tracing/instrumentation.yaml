@@ -1,0 +1,23 @@
+# How the operator adds tracing to a Node.js pod
+apiVersion: opentelemetry.io/v1alpha1
+kind: Instrumentation
+metadata:
+  name: nodejs
+  namespace: demo
+spec:
+  exporter:
+    endpoint: http://opentelemetry-collector.observability.svc.cluster.local:4317
+  propagators:
+    - tracecontext
+    - baggage
+  # Keep every trace. On the real cluster we kept 1 out of 10 ("0.1").
+  sampler:
+    type: parentbased_traceidratio
+    argument: "1"
+  nodejs:
+    env:
+      - name: OTEL_SERVICE_NAME
+        value: backend
+      # Port 4317 only speaks gRPC, and the Node.js agent uses HTTP by default
+      - name: OTEL_EXPORTER_OTLP_PROTOCOL
+        value: grpc
